@@ -1,0 +1,106 @@
+body { font-family: sans-serif; background: #f4f7f4; margin: 0; padding: 20px; min-width: 100%; box-sizing: border-box; overflow: auto; }
+.top { background: #fff; padding: 10px 20px; border-radius: 10px; border: 2px solid #785137; margin-bottom: 20px; display: inline-flex; gap: 15px; align-items: center; position: sticky; left: 20px; top: 10px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.tree-outer { width: 100%; min-width: max-content; display: flex; justify-content: center; } /* <-- ДОДАНИЙ РЯДОК */
+.save { background: #4a7c59; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.save:hover { background: #3b6347; }
+.btn-center { background: #e8dfd5; color: #5a3c28; border: 1px solid #785137; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-center:hover { background: #dfd2c3; }
+
+
+/* Спливаюча підказка для кнопки хатки */
+.house-tip { position: relative; }
+.house-tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c4c38;
+    color: #fff;
+    font-size: 11px;
+    font-weight: normal;
+    white-space: nowrap;
+    padding: 5px 9px;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 500;
+}
+.house-tip:hover::after { opacity: 1; }
+
+
+
+
+
+
+/* Контейнер дерева та шар точних SVG-ліній */
+.tree-wrapper { position: relative; display: inline-block; padding: 20px 60px 80px 60px; cursor: grab; transform-origin: top center; }
+.tree-wrapper:active { cursor: grabbing; }
+.lines-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.generations-container { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 60px; align-items: center; }
+
+/* Горизонтальні поверхи поколінь та групи братів/сестер */
+.gen-row { display: flex; justify-content: center; align-items: flex-start; gap: 32px; position: relative; width: 100%; }
+.gen-group { display: flex; justify-content: center; align-items: flex-start; gap: 20px; position: relative; }
+.rel-wrapper { display: inline-flex; justify-content: center; align-items: flex-start; }
+.sib-group { display: inline-flex; align-items: flex-start; gap: 16px; padding: 10px; border-radius: 14px; background: rgba(74, 124, 89, 0.06); border: 1px dashed rgba(74, 124, 89, 0.35); }
+.sib-group-sp { background: rgba(219, 39, 119, 0.05); border: 1px dashed rgba(219, 39, 119, 0.35); }
+
+/* Сімейна рамка */
+.family-box { background: #e8dfd5; border: 2px solid #785137; border-radius: 12px; padding: 10px; display: inline-flex; flex-direction: column; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-shrink: 0; position: relative; }
+.anc-box { background: #f3ede6; }
+.my-family { background: #fdfbf7; border: 3px solid #4a7c59; box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.2), 0 6px 16px rgba(0,0,0,0.15); }
+.my-family-label { background: #4a7c59; color: #fff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; margin-bottom: 8px; }
+
+/* Підсвічування при наведенні на картку */
+.highlight-rel { box-shadow: 0 0 0 4px #f59e0b, 0 8px 20px rgba(245, 158, 11, 0.35) !important; transform: translateY(-2px); transition: all 0.2s ease; }
+.highlight-parent { box-shadow: 0 0 0 4px #3b82f6, 0 8px 20px rgba(59, 130, 246, 0.35) !important; transform: translateY(-2px); transition: all 0.2s ease; }
+.highlight-child { box-shadow: 0 0 0 4px #10b981, 0 8px 20px rgba(16, 185, 129, 0.35) !important; transform: translateY(-2px); transition: all 0.2s ease; }
+
+.role-label { font-size: 10px; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; font-weight: bold; }
+.role-label-sp { font-size: 10px; background: #fce7f3; color: #9d174d; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; font-weight: bold; }
+
+
+
+
+
+
+
+
+/* Картки та кнопки */
+.pair { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+.person-col { display: flex; flex-direction: column; align-items: center; }
+.ring { font-size: 18px; margin-top: 65px; flex-shrink: 0; }
+.card { background: #fff; border-radius: 8px; padding: 8px; width: 155px; border: 1px solid #b5947e; display: flex; flex-direction: column; align-items: center; }
+.male { border-top: 5px solid #4a7c59; }
+.female { border-top: 5px solid #d4a373; }
+.avatars-row { display: flex; gap: 4px; justify-content: center; margin-bottom: 5px; min-height: 44px; align-items: center; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #785137; cursor: pointer; transition: transform 0.15s; }
+.avatar:hover { transform: scale(1.1); }
+input { width: 92%; border: none; border-bottom: 1px dashed #ccc; text-align: center; margin-bottom: 4px; font-family: inherit; background: transparent; outline: none; }
+.name { font-weight: bold; color: #2c4c38; font-size: 13px; }
+.dates { font-size: 11px; color: #64748b; }
+.actions { display: flex; justify-content: space-between; width: 100%; margin-bottom: 4px; }
+.btn-mini { font-size: 10px; padding: 2px 5px; border: none; border-radius: 4px; cursor: pointer; background: #eee; }
+.btn-mini:hover { background: #e2e8f0; }
+.btn-del { background: #fee2e2; color: #d00; font-weight: bold; }
+.btn-photo { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 11px; padding: 3px 6px; border-radius: 5px; cursor: pointer; margin-top: 3px; font-weight: bold; width: 95%; }
+.btn-up { margin-bottom: 6px; background: #785137; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+.box-btns { display: flex; gap: 5px; margin-top: 8px; justify-content: center; flex-wrap: wrap; max-width: 260px; }
+.btn-add { background: #4a7c59; color: #fff; border: none; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+.btn-sib { background: #3b82f6; color: #fff; border: none; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+.btn-sib-sp { background: #db2777; color: #fff; border: none; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+.btn-pair { background: #785137; color: #fff; border: none; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+
+/* Модальні вікна та галерея фото */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 1000; justify-content: center; align-items: center; }
+.modal-box { background: #fff; padding: 20px; border-radius: 12px; border: 3px solid #785137; width: 90%; max-width: 600px; max-height: 85vh; display: flex; flex-direction: column; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 15px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; overflow-y: auto; padding: 5px; }
+.photo-item { position: relative; border: 2px solid #785137; border-radius: 8px; overflow: hidden; height: 120px; }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.photo-del { position: absolute; top: 4px; right: 4px; background: #d00; color: #fff; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-weight: bold; }
+.lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; cursor: pointer; }
+.lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; border: 3px solid #fff; }
