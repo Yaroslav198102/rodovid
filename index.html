@@ -4,16 +4,13 @@
 <meta charset="UTF-8">
 <title>Родинне дерево</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+@media print {
+    .top { display: none !important; }
+}
+</style>
 </head>
 
-
-
-
-
-
-
-
-<body>
 <body>
 <div class="top">
     <b>🍃 Родинне дерево</b>
@@ -25,7 +22,7 @@
         <span id="zoomLabel" style="font-size:12px; font-weight:bold; color:#5a3c28; min-width:40px; text-align:center;">100%</span>
         <button class="btn-mini" style="font-size:14px; font-weight:bold; padding:2px 8px;" onclick="changeZoom(0.1)">➕</button>
         <button class="btn-mini" style="font-size:11px; padding:3px 6px;" onclick="resetZoom()">100%</button>
-        <button class="btn-mini" style="font-size:11px; padding:3px 6px; background:#dbeafe; color:#1e40af; font-weight:bold;" onclick="fitToScreen()" title="Зменшити масштаб, щоб усе дерево помістилося в ширину екрану">📐 Вмістити</button>
+        <button class="btn-mini" style="font-size:11px; padding:3px 6px; background:#dbeafe; color:#1e40af; font-weight:bold;" onclick="fitToScreen()" title="Зменшити масштаб, щоб дерево вмістилося на екрані">🔎 Вмістити</button>
     </div>
     <button class="save" onclick="saveFile()">💾 Зберегти у файл</button>
 </div>
@@ -37,7 +34,6 @@
     </div>
 </div>
 
-
 <div class="modal" id="albumModal" onclick="if(event.target===this) closeAlbum()">
     <div class="modal-box">
         <div class="modal-head">
@@ -45,19 +41,13 @@
             <button class="btn-mini btn-del" style="font-size:16px; padding:4px 10px;" onclick="closeAlbum()">×</button>
         </div>
         <div style="margin-bottom: 15px; background: #f1f5ec; padding: 10px; border-radius: 8px; border: 1px dashed #4a7c59;">
-            <div style="font-size: 13px; font-weight: bold; color: #2c4c38; margin-bottom: 6px;">Оберіть фотографії з комп'ютера (перші 3 з'являться на картці):</div>
+            <div style="font-size: 13px; font-weight: bold; color: #2c4c38; margin-bottom: 6px;">Оберіть фотографії з комп'ютера (перші 3 з'являться на картках)</div>
             <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFiles(this.files)">
         </div>
         <div class="gallery" id="gallery"></div>
     </div>
 </div>
 <div class="lightbox" id="lightbox" onclick="this.style.display='none'"><img id="lightboxImg" src=""></div>
-
-
-
-
-
-
 
 <script id="data" type="application/json">
 {
